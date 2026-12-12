@@ -4,24 +4,24 @@ Status: **Wickfall selected.** Nothing below has been benchmarked yet; all perfo
 
 ## 1. Target hardware
 
-| | Dell Chromebook 11 3100 (2019) | Dell Chromebook 11 3120 (2015) |
+> **Correction (2026-12-11):** the original version of this section assumed the "3120" was the 2015 Dell Chromebook 11 3120 (Bay Trail, frozen Chrome). The real device reports board `nissa` and Chrome 158, which points to the **2023 Dell Chromebook 3120** (Intel Alder Lake-N). See `test-devices.md`. The WebGL 1 / old-Chrome worries no longer apply to it.
+
+| | Dell Chromebook 3100 (2019) | Dell Chromebook 3120 (2023) *(model to verify)* |
 |---|---|---|
-| CPU | Celeron N4000/N4020, dual-core (Gemini Lake) | Celeron N2840, dual-core (Bay Trail) |
-| GPU | Intel UHD Graphics 600 (12 EUs) | Intel HD Graphics, Bay Trail (4 EUs) |
-| RAM | 4 GB (some 8 GB) | 2 GB or 4 GB |
-| Screen | 1366×768 | 1366×768 |
-| Updates | Check Settings → About ChromeOS *(verify)* | Auto-update expiration passed years ago |
+| CPU | Celeron N4000/N4020, dual-core (Gemini Lake) | Intel N100/N200 class (Alder Lake-N) |
+| GPU | Intel UHD Graphics 600 (12 EUs) | Intel UHD Graphics (Alder Lake-N), clearly stronger |
+| RAM | 4 GB (some 8 GB) | 4 GB or 8 GB *(verify)* |
+| Chrome | Not recorded yet | 158 (current) |
 
 Implications:
 
-- **3120 is frozen on an old Chrome.** WebGL 2 may be missing *(verify via `chrome://gpu`)*. Three.js dropped WebGL 1 in r163. Options if WebGL 1 only: pin Three.js r162 for a Potato build, switch to Babylon.js, or mark the 3120 unsupported. Vite's `build.target` must match its Chrome version.
-- **2 GB RAM** leaves roughly 300–500 MB for the tab.
+- **The 3100 is now the weakest device and the real minimum target (30 FPS on Potato/Low).** Its Chrome version and WebGL 2 status still need recording.
+- **Current Three.js is fine** on any Chromebook still receiving updates; WebGL 2 is required.
+- **4 GB RAM** leaves roughly 500 MB–1 GB for the tab; keep budgets below anyway.
 - **Fanless CPUs throttle** after minutes of load; benchmark for 10+ minutes.
 - **Fill rate is the bottleneck**: render resolution and cheap materials matter more than triangle counts.
 - **No WebGPU.** WebGL only.
 - **Managed (school) devices** may block the site or WebSockets; outside our control.
-
-Decision: the **3100 is the real minimum target (30 FPS)**; the **3120 is best-effort on Potato** until measured.
 
 ## 2. Concepts (summary)
 
@@ -62,8 +62,8 @@ Why Wickfall: darkness is both the mechanic and the performance trick; co-op avo
 | Layer | Choice | Reason |
 |---|---|---|
 | Language | TypeScript (client + server) | Shared simulation code, fewer bugs |
-| Rendering | Three.js (if WebGL 2 confirmed) | Small, full control, large community |
-| Build | Vite, `build.target` = oldest supported Chrome | Fast dev, controlled output |
+| Rendering | Three.js (current, WebGL 2) | Small, full control, large community |
+| Build | Vite | Fast dev; default browser target is fine for updated Chromebooks |
 | Server | Node.js + Colyseus | Rooms, private rooms/codes, matchmaking, reconnection, compact state sync built in |
 | Movement data | Custom binary input messages over Colyseus | Schema sync isn't built for client prediction |
 | Physics | Custom kinematic capsule vs simple colliders, shared client/server | Full engine is unnecessary CPU and download |
@@ -117,7 +117,7 @@ Art direction: low-poly, one shared 256×256 palette texture + vertex colors (ba
 
 | Risk | Mitigation |
 |---|---|
-| 3120 lacks WebGL 2 / modern JS | Check first; fallback build or drop |
+| 3100 underperforms or lacks WebGL 2 | Record `chrome://gpu`; benchmark the Phase 2 test scene on it first |
 | Managed devices block site/WebSockets | wss on 443, same domain |
 | Thermal throttling | Long benchmarks; frame-time-driven resolution scaling |
 | TCP lag spikes | Interpolation buffer, small messages |

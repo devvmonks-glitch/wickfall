@@ -17,10 +17,12 @@ An original co-op 3D multiplayer browser game, built to run on low-end Chromeboo
 
 ## Planned stack
 
-TypeScript everywhere · Three.js (WebGL) · Vite · Node.js + Colyseus server · custom kinematic movement shared between client and server. See the proposal for why, and for the WebGL 1 fallback question on the Dell Chromebook 3120.
+TypeScript everywhere · Three.js (WebGL 2) · Vite · Node.js + Colyseus server · custom kinematic movement shared between client and server. See the proposal for why.
 
 ## Open action items
 
-- [ ] Run `chrome://version` and `chrome://gpu` on the Dell 3100 and 3120; record results in `docs/test-devices.md`
+- [x] `chrome://version` for the Dell 3120 (2023 model, Chrome 158) — see [docs/test-devices.md](docs/test-devices.md)
+- [ ] `chrome://gpu` WebGL2 line for the 3120
+- [ ] `chrome://version` and `chrome://gpu` for the Dell 3100
 - [ ] Decide who owns client vs server
 - [ ] Choose a license (until one is added, the code is "all rights reserved" even though the repo is public)
