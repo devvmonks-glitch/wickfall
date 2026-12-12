@@ -1,0 +1,236 @@
+:root {
+  --bg: #0a1820;
+  --panel: rgba(8, 20, 27, 0.92);
+  --line: #24414b;
+  --text: #d8e4e2;
+  --muted: #86a0a3;
+  --lantern: #ffb45a;
+  --wisp: #7fe0d0;
+  --danger: #ff6b5a;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  /* Low render scales upscale with hard pixels: retro look instead of blur. */
+  image-rendering: pixelated;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(520px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  padding: 20px 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.3em;
+  color: var(--lantern);
+}
+
+.panel h2 {
+  margin: 18px 0 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--wisp);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 4px;
+}
+
+.subtitle,
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 4px 0 12px;
+}
+
+.status {
+  color: var(--danger);
+  font-size: 13px;
+  min-height: 1em;
+  margin: 6px 0;
+}
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: #14303a;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--wisp);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--lantern);
+  outline-offset: 2px;
+}
+
+button.play {
+  width: 100%;
+  padding: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1206;
+  background: var(--lantern);
+  border-color: var(--lantern);
+}
+
+button.secondary {
+  margin-top: 8px;
+}
+
+.button-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.button-row button {
+  flex: 1;
+}
+
+button.preset.active {
+  background: var(--wisp);
+  color: #062420;
+  border-color: var(--wisp);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.row input[type='range'] {
+  width: 160px;
+}
+
+.value {
+  min-width: 48px;
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+select {
+  font: inherit;
+  color: var(--text);
+  background: #14303a;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.bindings {
+  display: grid;
+  grid-template-columns: 1fr 170px;
+  gap: 4px 10px;
+  align-items: center;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+button.key.capturing {
+  border-color: var(--lantern);
+  color: var(--lantern);
+}
+
+#perf-overlay {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 6px;
+  font: 12px/1.45 ui-monospace, Consolas, monospace;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#perf-overlay .k {
+  display: inline-block;
+  width: 92px;
+  color: var(--muted);
+}
+
+#perf-overlay .over {
+  color: var(--danger);
+}
+
+#banner {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid var(--lantern);
+  border-radius: 6px;
+  color: var(--lantern);
+}
+
+#benchmark-results textarea {
+  width: 100%;
+  font: 12px/1.4 ui-monospace, Consolas, monospace;
+  color: var(--text);
+  background: #06121a;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+#fatal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  background: var(--bg);
+  color: var(--danger);
+  font-size: 18px;
+  z-index: 100;
+}

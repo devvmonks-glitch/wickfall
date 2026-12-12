@@ -13,8 +13,15 @@ Assumes **5–10 hours per week each** (two developers). Total: roughly **12–1
 | 7. Optimization | 5 weeks | **Measured** 1%-low ≥ 30 FPS on Potato on the Dell 3100 over a 15-minute session; all budgets met |
 | 8. Test & release | 5 weeks | 8-player public test, ≥ 98% crash-free sessions; verified on ChromeOS, Windows, macOS, Linux (Chrome and Firefox) |
 
-## Phase 2 first tasks
+## Phase 2 checklist
 
-1. Record `chrome://version` and `chrome://gpu` for both Chromebooks in `docs/test-devices.md` — decides Three.js current vs. a WebGL 1 fallback.
-2. Scaffold `client/`, `server/`, `shared/` with TypeScript + Vite + Colyseus.
-3. Build the perf overlay before any gameplay.
+- [x] Device check on the 3120 (Chrome 158, WebGL2 hardware accelerated)
+- [x] TypeScript + Vite + Three.js project; `client/`, `shared/`, `tests/`
+- [x] CI: typecheck, tests, build on every push/PR
+- [x] Test scene: 600 instanced ruins in 16 culled chunks, fog, dynamic lights
+- [x] Perf overlay: FPS, 1% low, frame time, CPU, draw calls, triangles, JS heap, resolution, budgets
+- [x] Potato/Low/Medium/High presets switch live; render distance, FPS cap, dynamic resolution
+- [x] Input: rebindable keys (saved), pointer lock, sensitivity, invert Y, keyboard turning
+- [x] Benchmark mode with copyable results
+- [ ] **Benchmark recorded on the Dell 3100** (Potato and Low) — the remaining gate for Phase 2
+- [ ] `server/` scaffold (moved to the start of Phase 3, where it's first needed)
