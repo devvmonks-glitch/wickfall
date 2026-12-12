@@ -13,15 +13,29 @@ Assumes **5–10 hours per week each** (two developers). Total: roughly **12–1
 | 7. Optimization | 5 weeks | **Measured** 1%-low ≥ 30 FPS on Potato on the Dell 3100 over a 15-minute session; all budgets met |
 | 8. Test & release | 5 weeks | 8-player public test, ≥ 98% crash-free sessions; verified on ChromeOS, Windows, macOS, Linux (Chrome and Firefox) |
 
-## Phase 2 checklist
+## Progress
+
+Per the decision to build the game directly instead of benchmarking first, phases 2–4 were collapsed into a playable prototype. Performance is checked by playing on the Chromebooks with the stats overlay (`` ` ``) rather than a separate benchmark tool.
+
+Done:
 
 - [x] Device check on the 3120 (Chrome 158, WebGL2 hardware accelerated)
-- [x] TypeScript + Vite + Three.js project; `client/`, `shared/`, `tests/`
-- [x] CI: typecheck, tests, build on every push/PR
-- [x] Test scene: 600 instanced ruins in 16 culled chunks, fog, dynamic lights
-- [x] Perf overlay: FPS, 1% low, frame time, CPU, draw calls, triangles, JS heap, resolution, budgets
-- [x] Potato/Low/Medium/High presets switch live; render distance, FPS cap, dynamic resolution
+- [x] TypeScript + Vite + Three.js client; CI (typecheck, tests, build)
+- [x] Perf overlay; Potato/Low/Medium/High presets switch live; dynamic resolution
 - [x] Input: rebindable keys (saved), pointer lock, sensitivity, invert Y, keyboard turning
-- [x] Benchmark mode with copyable results
-- [ ] **Benchmark recorded on the Dell 3100** (Potato and Low) — the remaining gate for Phase 2
-- [ ] `server/` scaffold (moved to the start of Phase 3, where it's first needed)
+- [x] Authoritative Colyseus server at 30 ticks/s; input validation and rate limiting
+- [x] Rooms: quick play, public/private rooms, join by code, public room list, host starts the dive
+- [x] Client prediction + reconciliation; interpolation of other players and glooms
+- [x] Reconnection (automatic on drop; page reload rejoins)
+- [x] Core loop: oil, relics, carrying, deposits, oil cans, flame sharing and revives, glooms, bell to escape, tide timer, results
+- [x] Main menu, lobby, HUD (oil, timer, haul, compass, team, prompts, toasts, ping), pause, results, settings with volume
+- [x] Synthesized sound effects
+- [x] Unit tests for world generation, movement, interpolation and every game rule
+
+Next:
+
+- [ ] Play full dives with 2+ real people on separate machines; tune `shared/sim/rules.ts`
+- [ ] Check FPS on Potato/Low on the Dell 3100 and 3120 during a real dive
+- [ ] Simulated-lag test (150 ms) and a 6-player test
+- [ ] Host the server so you can play outside one Wi-Fi network
+- [ ] Phase 5 content: more district themes, hazards and relic types, character animation

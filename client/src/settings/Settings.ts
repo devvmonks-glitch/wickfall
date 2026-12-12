@@ -19,6 +19,8 @@ export interface Settings {
   invertY: boolean;
   /** Radians per second for keyboard turning (arrow keys). */
   keyboardTurnSpeed: number;
+  /** 0..1 */
+  masterVolume: number;
   bindings: Bindings;
 }
 
@@ -28,6 +30,7 @@ export const LIMITS = {
   drawDistance: { min: 10, max: 100 },
   mouseSensitivity: { min: 0.1, max: 3 },
   keyboardTurnSpeed: { min: 0.5, max: 4 },
+  masterVolume: { min: 0, max: 1 },
 } as const;
 
 export function defaultSettings(): Settings {
@@ -40,6 +43,7 @@ export function defaultSettings(): Settings {
     mouseSensitivity: 1,
     invertY: false,
     keyboardTurnSpeed: 2,
+    masterVolume: 0.7,
     bindings: { ...DEFAULT_BINDINGS },
   };
 }
@@ -81,6 +85,7 @@ export function loadSettings(storage: StorageLike | null): Settings {
     invertY: bool(r.invertY, defaults.invertY),
     keyboardTurnSpeed:
       numberIn(r.keyboardTurnSpeed, LIMITS.keyboardTurnSpeed, null) ?? defaults.keyboardTurnSpeed,
+    masterVolume: numberIn(r.masterVolume, LIMITS.masterVolume, null) ?? defaults.masterVolume,
     bindings: sanitizeBindings(r.bindings),
   };
 }
